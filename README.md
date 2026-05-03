@@ -1,12 +1,12 @@
 # USM Deans and Presidents Lists
 
-This project scrapes University of Southern Mississippi registrar lists, adds country data for each city, and can visualize the results on a world map.
+This project scrapes University of Southern Mississippi and then adds country data for each city, it then allows to visualize the students in these lists on a map
 
-## What it does
+## What it does 
 
-- `scraper.py` downloads a registrar list from the USM website and saves it as a CSV.
-- `transform.py` adds a `Country` column by matching U.S. states to `USA` and looking up city names in `worldcities.csv`.
-- `ubicate.py` reads the transformed CSV and builds a choropleth map with Plotly.
+- `scraper.py` scrapes the student data from the usm website and stores it in csv's
+- `transform.py` adds a `Country` column by matching U.S. states to `USA` and looking up city names in `worldcities.csv` for international students.
+- `ubicate.py` reads the transformed CSV and builds a visual map with Plotly.
 
 ## Files
 
@@ -32,15 +32,17 @@ You also need Google Chrome installed for Selenium to work with `scraper.py`.
 
 Edit the values at the bottom of `scraper.py`:
 
-```python
+```
+python
 presidents_or_deans = "deans"
 semester = "spring"
 year = "2024"
 ```
+/!\ note the accepted values span from fall 2024 through fall 2025 due to the website's formatting constraints /!\
 
 Then run:
 
-```bash
+
 python scraper.py
 ```
 
@@ -68,7 +70,6 @@ python ubicate.py
 
 - `transform.py` expects `worldcities.csv` to be present in the same folder.
 - The scraper uses the USM registrar website and may need updates if the site layout changes.
-- If you want to avoid editing the scripts each time, the next improvement would be to turn them into command-line arguments.
 
 ## License
 
