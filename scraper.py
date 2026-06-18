@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
 import time
 import csv
+import os
 
 def scrape_usm_list(presidents_or_deans, semester, year):
     presidents_or_deans = presidents_or_deans.lower().strip()
@@ -10,12 +11,15 @@ def scrape_usm_list(presidents_or_deans, semester, year):
     year = str(year)
     driver = webdriver.Chrome()
 
+    output_dir = "data"
+    os.makedirs(output_dir, exist_ok=True)
+
     url = f"https://www.usm.edu/registrar/{presidents_or_deans}-list/{semester}-{year}.php"
     driver.get(url)
 
     old_source = driver.page_source
 
-    filename = f"{presidents_or_deans}_{year}_{semester}.csv"
+    filename = os.path.join(output_dir, f"{presidents_or_deans}_{year}_{semester}.csv")
     with open(filename, mode="w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["Last name", "First name", "City", "State"])
@@ -56,8 +60,8 @@ def scrape_usm_list(presidents_or_deans, semester, year):
 
 # input your stuff here to scrape accordingly
 
-presidents_or_deans = " deans "
-semester = 'spring'
+presidents_or_deans = "presidents"
+semester = 'summer'
 year = "2024"
 
 scrape_usm_list(presidents_or_deans, semester, year)
